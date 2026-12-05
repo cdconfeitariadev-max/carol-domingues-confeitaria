@@ -37,6 +37,8 @@ export interface Product {
   images?: string[]
   /** Zoom opcional da foto (ex.: 1.1 = 110%), para produtos cuja foto tem muita margem. Ausente = 100%. */
   imageZoom?: number
+  /** Deslocamento vertical opcional da foto, em % da altura (negativo = sobe). Ausente = centralizada. */
+  imageOffsetY?: number
   highlight?: boolean
 }
 
@@ -236,6 +238,7 @@ export const PANETTONES: Product[] = [
     image: CHOCOTONE_FOTOS[0],
     images: CHOCOTONE_FOTOS,
     imageZoom: 1.1,
+    imageOffsetY: -3,
   },
   {
     id: 'ninho-nutella',

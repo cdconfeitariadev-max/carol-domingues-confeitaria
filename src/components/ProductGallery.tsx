@@ -9,10 +9,12 @@ interface ProductGalleryProps {
   alt: string
   /** Zoom opcional da foto (ex.: 1.1). Ausente = 100%, como nos demais produtos. */
   zoom?: number
+  /** Deslocamento vertical opcional (% da altura; negativo = sobe). Ausente = centralizada. */
+  offsetY?: number
 }
 
 /** Galeria navegável (setas, indicadores e arraste no toque). Preenche o contêiner pai (relative). */
-export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, alt, zoom }) => {
+export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, alt, zoom, offsetY }) => {
   const [index, setIndex] = useState(0)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const total = images.length
@@ -45,7 +47,14 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, alt, zoo
           }`}
           /* A capa carrega eager: com lazy, imagens empilhadas com opacity-0 podem
              nunca disparar o download em alguns navegadores/webviews. */
-          style={zoom ? { scale: zoom } : undefined}
+          style={
+            zoom || offsetY
+              ? {
+                  scale: zoom,
+                  translate: offsetY ? `0 ${offsetY}%` : undefined,
+                }
+              : undefined
+          }
           loading={i === 0 ? 'eager' : 'lazy'}
           /* Evita que hotlinks externos bloqueiem a imagem pelo referrer. */
           referrerPolicy="no-referrer"
@@ -97,6 +106,7 @@ interface ProductGalleryDialogProps {
   title: string
   triggerLabel: string
   zoom?: number
+  offsetY?: number
 }
 
 /** Botão "Conheça este sabor" que abre a galeria completa em uma janela. */
@@ -106,6 +116,7 @@ export const ProductGalleryDialog: React.FC<ProductGalleryDialogProps> = ({
   title,
   triggerLabel,
   zoom,
+  offsetY,
 }) => (
   <Dialog>
     <DialogTrigger asChild>
@@ -119,7 +130,7 @@ export const ProductGalleryDialog: React.FC<ProductGalleryDialogProps> = ({
     <DialogContent className="w-[calc(100vw-2rem)] max-w-md p-4 sm:p-6">
       <DialogTitle className="font-serif text-xl font-bold text-[#342822]">{title}</DialogTitle>
       <div className="relative aspect-[4/5] max-h-[70vh] w-full rounded-xl overflow-hidden bg-[#F6EFE5] mt-2">
-        <ProductGallery images={images} alt={alt} zoom={zoom} />
+        <ProductGallery images={images} alt={alt} zoom={zoom} offsetY={offsetY} />
       </div>
     </DialogContent>
   </Dialog>
