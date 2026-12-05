@@ -189,8 +189,8 @@ export const PANETTONES: Product[] = [
     flavorCategory: 'chocolate',
     description:
       'Massa de chocotone com gotas de chocolate ao leite, recheio de brigadeiro e cobertura de chocolate nobre ao leite com gotas de chocolate.',
-    image: CHOCOTONE_FOTOS[0],
-    images: CHOCOTONE_FOTOS,
+    image: MEIO_AMARGO_FOTOS[0],
+    images: MEIO_AMARGO_FOTOS,
   },
   {
     id: 'dois-amores',
@@ -231,8 +231,8 @@ export const PANETTONES: Product[] = [
     flavorCategory: 'chocolate',
     description:
       'Recheio de brigadeiro de chocolate meio amargo e cobertura de chocolate nobre meio amargo.',
-    image: MEIO_AMARGO_FOTOS[0],
-    images: MEIO_AMARGO_FOTOS,
+    image: CHOCOTONE_FOTOS[0],
+    images: CHOCOTONE_FOTOS,
   },
   {
     id: 'ninho-nutella',
