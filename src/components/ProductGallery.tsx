@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import type { ImageFrame } from '@/data/catalog'
 
 const SWIPE_THRESHOLD = 40
 
@@ -11,10 +12,18 @@ interface ProductGalleryProps {
   zoom?: number
   /** Deslocamento vertical opcional (% da altura; negativo = sobe). Ausente = centralizada. */
   offsetY?: number
+  /** Ajuste fino por foto (chave = índice em `images`). Campos ausentes herdam zoom/offsetY. */
+  frames?: Partial<Record<number, ImageFrame>>
 }
 
 /** Galeria navegável (setas, indicadores e arraste no toque). Preenche o contêiner pai (relative). */
-export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, alt, zoom, offsetY }) => {
+export const ProductGallery: React.FC<ProductGalleryProps> = ({
+  images,
+  alt,
+  zoom,
+  offsetY,
+  frames,
+}) => {
   const [index, setIndex] = useState(0)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const total = images.length
@@ -47,14 +56,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, alt, zoo
           }`}
           /* A capa carrega eager: com lazy, imagens empilhadas com opacity-0 podem
              nunca disparar o download em alguns navegadores/webviews. */
-          style={
-            zoom || offsetY
-              ? {
-                  scale: zoom,
-                  translate: offsetY ? `0 ${offsetY}%` : undefined,
-                }
-              : undefined
-          }
+          style={frameStyle(frames?.[i], zoom, offsetY)}
           loading={i === 0 ? 'eager' : 'lazy'}
           /* Evita que hotlinks externos bloqueiem a imagem pelo referrer. */
           referrerPolicy="no-referrer"
@@ -100,6 +102,22 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, alt, zoo
   )
 }
 
+/** Estilo de uma foto: ajuste da própria foto tem prioridade sobre zoom/offsetY do produto. */
+const frameStyle = (
+  frame: ImageFrame | undefined,
+  zoom: number | undefined,
+  offsetY: number | undefined,
+): React.CSSProperties | undefined => {
+  const z = frame?.zoom ?? zoom
+  const x = frame?.offsetX
+  const y = frame?.offsetY ?? offsetY
+  if (!z && !x && !y) return undefined
+  return {
+    scale: z,
+    translate: x || y ? `${x ?? 0}% ${y ?? 0}%` : undefined,
+  }
+}
+
 interface ProductGalleryDialogProps {
   images: string[]
   alt: string
@@ -107,6 +125,7 @@ interface ProductGalleryDialogProps {
   triggerLabel: string
   zoom?: number
   offsetY?: number
+  frames?: Partial<Record<number, ImageFrame>>
 }
 
 /** Botão "Conheça este sabor" que abre a galeria completa em uma janela. */
@@ -117,6 +136,7 @@ export const ProductGalleryDialog: React.FC<ProductGalleryDialogProps> = ({
   triggerLabel,
   zoom,
   offsetY,
+  frames,
 }) => (
   <Dialog>
     <DialogTrigger asChild>
@@ -130,7 +150,7 @@ export const ProductGalleryDialog: React.FC<ProductGalleryDialogProps> = ({
     <DialogContent className="w-[calc(100vw-2rem)] max-w-md p-4 sm:p-6">
       <DialogTitle className="font-serif text-xl font-bold text-[#342822]">{title}</DialogTitle>
       <div className="relative aspect-[4/5] max-h-[70vh] w-full rounded-xl overflow-hidden bg-[#F6EFE5] mt-2">
-        <ProductGallery images={images} alt={alt} zoom={zoom} offsetY={offsetY} />
+        <ProductGallery images={images} alt={alt} zoom={zoom} offsetY={offsetY} frames={frames} />
       </div>
     </DialogContent>
   </Dialog>

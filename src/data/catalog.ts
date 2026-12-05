@@ -21,6 +21,16 @@ import paveAbacaxi01 from '../assets/pave-de-abacaxi-com-coco01-f72c8.png'
 import paveAbacaxi02 from '../assets/pave-de-abacaxi-com-coco02-f3541.png'
 import paveAbacaxi03 from '../assets/pave-de-abacaxi-com-coco03-a8ba2.png'
 
+/** Ajuste fino de uma foto da galeria (chave = índice em `images`). Campo ausente herda o valor do produto. */
+export interface ImageFrame {
+  /** Zoom da foto (ex.: 1.1). */
+  zoom?: number
+  /** Deslocamento horizontal, em % da largura (negativo = esquerda). */
+  offsetX?: number
+  /** Deslocamento vertical, em % da altura (negativo = sobe). */
+  offsetY?: number
+}
+
 export interface Product {
   id: string
   number?: string
@@ -39,6 +49,8 @@ export interface Product {
   imageZoom?: number
   /** Deslocamento vertical opcional da foto, em % da altura (negativo = sobe). Ausente = centralizada. */
   imageOffsetY?: number
+  /** Ajuste fino por foto da galeria, pelo índice em `images`. Ausente = segue zoom/offsetY do produto. */
+  imageFrames?: Partial<Record<number, ImageFrame>>
   highlight?: boolean
 }
 
@@ -241,6 +253,9 @@ export const PANETTONES: Product[] = [
     // Zoom 1.1 amplia a foto 5% para cada lado; com offset -5% a base da foto encosta exatamente
     // na borda inferior do quadro. Mais negativo que isso deixa faixa vazia embaixo.
     imageOffsetY: -5,
+    // Foto 03 (índice 2): ajuste fino individual. Hoje mantém o mesmo deslocamento do produto;
+    // calibrar aqui (offsetX / offsetY) depois de conferir a foto no build publicado.
+    imageFrames: { 2: { offsetY: -5 } },
   },
   {
     id: 'ninho-nutella',

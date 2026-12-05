@@ -44,6 +44,7 @@ export const PanettonesSection: React.FC = () => {
             alt={`${product.name}, fotografia do produto da confeitaria`}
             zoom={product.imageZoom}
             offsetY={product.imageOffsetY}
+            frames={product.imageFrames}
           />
           <div className="absolute top-3 left-3 z-10 pointer-events-none flex flex-col gap-1 items-start">
             <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[11px] font-bold text-[#84222A] tracking-wide uppercase shadow-sm">
@@ -63,6 +64,7 @@ export const PanettonesSection: React.FC = () => {
             triggerLabel="Conheça este sabor"
             zoom={product.imageZoom}
             offsetY={product.imageOffsetY}
+            frames={product.imageFrames}
           />
         </div>
 
