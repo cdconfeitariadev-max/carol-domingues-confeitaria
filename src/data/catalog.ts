@@ -238,7 +238,9 @@ export const PANETTONES: Product[] = [
     image: CHOCOTONE_FOTOS[0],
     images: CHOCOTONE_FOTOS,
     imageZoom: 1.1,
-    imageOffsetY: -3,
+    // Zoom 1.1 amplia a foto 5% para cada lado; com offset -5% a base da foto encosta exatamente
+    // na borda inferior do quadro. Mais negativo que isso deixa faixa vazia embaixo.
+    imageOffsetY: -5,
   },
   {
     id: 'ninho-nutella',
