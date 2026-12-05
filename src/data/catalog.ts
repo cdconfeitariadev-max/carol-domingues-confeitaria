@@ -253,9 +253,9 @@ export const PANETTONES: Product[] = [
     // Zoom 1.1 amplia a foto 5% para cada lado; com offset -5% a base da foto encosta exatamente
     // na borda inferior do quadro. Mais negativo que isso deixa faixa vazia embaixo.
     imageOffsetY: -5,
-    // Foto 03 (índice 2): ajuste fino individual. Hoje mantém o mesmo deslocamento do produto;
-    // calibrar aqui (offsetX / offsetY) depois de conferir a foto no build publicado.
-    imageFrames: { 2: { offsetY: -5 } },
+    // Foto 03 (índice 2): ajuste fino individual. A foto estava alta demais; voltou ao
+    // enquadramento neutro do produto (sem deslocamento próprio no frame).
+    imageFrames: { 2: { offsetY: 0 } },
   },
   {
     id: 'ninho-nutella',
