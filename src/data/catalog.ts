@@ -35,6 +35,8 @@ export interface Product {
   image: string
   /** Galeria completa, na ordem de exibição. Quando ausente, usa só `image`. */
   images?: string[]
+  /** Zoom opcional da foto (ex.: 1.1 = 110%), para produtos cuja foto tem muita margem. Ausente = 100%. */
+  imageZoom?: number
   highlight?: boolean
 }
 
@@ -233,6 +235,7 @@ export const PANETTONES: Product[] = [
       'Recheio de brigadeiro de chocolate meio amargo e cobertura de chocolate nobre meio amargo.',
     image: CHOCOTONE_FOTOS[0],
     images: CHOCOTONE_FOTOS,
+    imageZoom: 1.1,
   },
   {
     id: 'ninho-nutella',
